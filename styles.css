@@ -1,0 +1,231 @@
+/* ===== Dynamic Forms – Starter Theme ===== */
+:root{
+  /* TTU-ish vibe — change as you like */
+  --bg: #f7f7f8;
+  --panel-bg: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --primary: #c8102e;   /* TTU red */
+  --primary-600: #a50d26;
+  --focus: #2563eb;     /* accessible blue focus */
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(0,0,0,.06);
+  --font: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+}
+
+/* Page background + container */
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.5;
+}
+
+/* If DF renders a single main wrapper, these help.
+   If your page already has a container, keep only the inner .df-card rules. */
+body > *:first-child {
+  display: block;
+}
+.df-wrap,
+#formContainer,
+#FormContainer,
+.df-form,
+main {
+  max-width: 920px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+/* Card look around the form */
+.df-card,
+form,
+#dfForm,
+#Form1 {
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+}
+
+/* Headings */
+h1, .form-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+h2, .section-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 24px 0 8px;
+}
+p.form-intro, .section-desc, .help-text, .description {
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+
+/* Grid for fields (auto 1-column on mobile, 2-column on desktop) */
+.df-grid {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 768px){
+  .df-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.df-grid .full { grid-column: 1 / -1; } /* add class 'full' on long rows via DF settings if available */
+
+/* Labels + inputs */
+label {
+  display: inline-block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.required::after {
+  content: " *";
+  color: var(--primary);
+  font-weight: 800;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+input[type="url"],
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #fff;
+  font: inherit;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+/* Focus states (accessible) */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--focus) 20%, transparent);
+}
+
+/* Placeholder color */
+::placeholder { color: #9ca3af; }
+
+/* Helper/error text */
+.field-hint,
+small.help,
+span.help {
+  display: block;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.field-error,
+.validation-summary-errors,
+span.error {
+  color: #b91c1c;
+  margin-top: 6px;
+  font-weight: 600;
+}
+input.error, select.error, textarea.error {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 4px rgba(239,68,68,.15);
+}
+
+/* Checkboxes & radios */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--primary); /* modern browsers */
+}
+
+/* Groups of options */
+.option-group, .checkbox-list, .radio-list {
+  display: grid;
+  gap: 10px;
+}
+.option-item, .checkbox, .radio {
+  display: grid;
+  grid-template-columns: 18px auto;
+  align-items: start;
+  gap: 10px;
+}
+
+/* Buttons */
+button,
+input[type="submit"],
+.df-submit,
+.df-button-primary {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 18px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .04s ease, background .15s ease;
+}
+button:hover,
+input[type="submit"]:hover,
+.df-submit:hover { background: var(--primary-600); }
+button:active,
+input[type="submit"]:active { transform: translateY(1px); }
+
+.df-actions,
+.button-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+/* Secondary button */
+.df-button-secondary,
+button.secondary {
+  background: #111827;
+}
+
+/* Section separators (optional) */
+.hr {
+  height: 1px;
+  background: var(--border);
+  margin: 24px 0;
+}
+
+/* Tables (if you have any review/summary tables) */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+}
+th, td {
+  border-bottom: 1px solid var(--border);
+  padding: 12px 14px;
+  text-align: left;
+}
+thead th {
+  background: #f3f4f6;
+  font-weight: 700;
+}
+
+/* File upload inputs often need a little breathing room */
+input[type="file"] {
+  display: block;
+  padding: 8px 0;
+}
+
+/* Print friendliness (optional) */
+@media print {
+  body { background: #fff; }
+  .df-card, form { box-shadow: none; border: 0; padding: 0; }
+  .df-actions { display: none; }
+}

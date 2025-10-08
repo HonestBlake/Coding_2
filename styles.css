@@ -1,128 +1,160 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
 
-/* ===== Minimal "Cool" DF Theme ===== */
-:root{
+/* ===== Modern TTU-style DF Theme (dark, larger text) ===== */
+:root {
   --bg: #484848;
   --panel: #000000;
   --text: #ffffff;
-  --muted: #6b7280;
+  --muted: #9ca3af;
   --border: #3f3f3f;
-  --primary: #c8102e;   /* change me for brand color */
+  --primary: #c8102e;
   --primary-600: #a50d26;
   --focus: #2563eb;
   --radius: 14px;
-  --shadow: 0 10px 24px rgba(0,0,0,.06);
+  --shadow: 0 10px 24px rgba(0, 0, 0, .25);
   --font: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-size: 200px;
+  --font-size: 18px; /* base size for the whole form */
 }
 
-/* Apply font to page + form containers */
-html, body,
-#formContainer, #FormContainer, .df-form, form {
-  font-family: var(--font) !important;
+/* Apply font globally */
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--font-size);
+  line-height: 1.6;
 }
 
-/* Make sure controls and headings inherit it */
+/* Make sure all text inherits the same font */
+#formContainer, #FormContainer, .df-form, form,
 h1, h2, h3, h4, h5, h6,
 label, p, span, a, li, th, td,
 input, select, textarea, button {
-  font-family: inherit !important;
+  font-family: var(--font) !important;
 }
 
-
-/* Page + container */
-html, body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.5; }
+/* Container / layout */
 #formContainer, #FormContainer, .df-form, body form {
-  max-width: 900px; margin: 32px auto; padding: 0 16px;
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 16px;
 }
 #formContainer form, #FormContainer form, .df-form form, body form {
-  background: var(--panel); border: 1px solid var(--border);
-  border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 32px;
 }
 
-/* Titles & section text */
-h1, .form-title { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 6px; }
-h2, .section-title { font-size: 1.25rem; font-weight: 700; color: var(--primary); margin: 22px 0 10px; }
-.description, .help-text, .section-desc { color: var(--muted); margin: 0 0 14px; }
+/* Headings & section titles */
+h1, .form-title {
+  font-size: 2rem;           /* ~32px */
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+h2, .section-title {
+  font-size: 1.5rem;         /* ~24px */
+  font-weight: 700;
+  color: var(--primary);
+  margin: 24px 0 12px;
+}
+.description, .help-text, .section-desc {
+  color: var(--muted);
+  margin: 0 0 18px;
+  font-size: 1rem;
+}
 
-/* Field blocks */
-.form-group, .df-field, .field, .row { margin: 14px 0; }
-label { display: inline-block; font-weight: 600; margin-bottom: 6px; }
-label.required::after { content: " *"; color: var(--primary); font-weight: 800; }
+/* Field spacing & labels */
+.form-group, .df-field, .field, .row { margin: 18px 0; }
+label {
+  display: inline-block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 1.05rem;
+}
+label.required::after {
+  content: " *";
+  color: var(--primary);
+  font-weight: 800;
+}
 
 /* Inputs */
 input[type="text"], input[type="email"], input[type="tel"], input[type="number"],
 input[type="date"], input[type="time"], input[type="url"], select, textarea {
-  width: 100%; border: 1px solid var(--border); border-radius: 12px;
-  padding: 12px 14px; background: #ffffff; font: inherit;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: #111;
+  color: #fff;
+  font: inherit;
+  font-size: 1.05rem;
   transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
 }
 input:focus, select:focus, textarea:focus {
-  outline: none; border-color: var(--focus); box-shadow: 0 0 0 4px rgba(37,99,235,.18);
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 4px rgba(37,99,235,.18);
 }
 ::placeholder { color: #9ca3af; }
 
 /* Radios & checkboxes */
-input[type="radio"], input[type="checkbox"] { accent-color: var(--primary); }
+input[type="radio"], input[type="checkbox"] {
+  accent-color: var(--primary);
+  transform: scale(1.2);
+}
 
-/* Help & error */
-.small, small, .field-hint { color: var(--muted); display: block; margin-top: 6px; }
-.validation-summary-errors, .field-error, .error { color: #b91c1c; font-weight: 600; }
+/* Error/help text */
+.small, small, .field-hint { color: var(--muted); display: block; margin-top: 6px; font-size: 0.95rem; }
+.validation-summary-errors, .field-error, .error { color: #b91c1c; font-weight: 600; font-size: 0.95rem; }
 
 /* Buttons */
 button, .button, input[type="submit"] {
-  appearance: none; border: 0; border-radius: 999px;
-  padding: 12px 18px; background: var(--primary); color: #fff; font-weight: 700;
-  cursor: pointer; transition: transform .04s ease, background .15s ease, box-shadow .15s ease;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 22px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform .04s ease, background .15s ease, box-shadow .15s ease;
 }
-button:hover, .button:hover, input[type="submit"]:hover { background: var(--primary-600); }
-button:active, .button:active, input[type="submit"]:active { transform: translateY(1px); }
-.df-actions, .button-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+button:hover, .button:hover, input[type="submit"]:hover {
+  background: var(--primary-600);
+}
+button:active, .button:active, input[type="submit"]:active {
+  transform: translateY(1px);
+}
+.df-actions, .button-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
 
-/* Soft separators */
-hr { border: 0; height: 1px; background: var(--border); margin: 18px 0; }
-
-/* Optional: quick 2-column utility. Wrap a group in .df-2col (if DF lets you add a class). */
-.df-2col { display: grid; gap: 16px; }
-@media (min-width: 768px){ .df-2col { grid-template-columns: 1fr 1fr; } }
-.df-2col .full { grid-column: 1 / -1; }
-
-/* Tables (for review/summary) */
-table { width: 100%; border-collapse: collapse; border-radius: 12px; overflow: hidden; }
-th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; }
-thead th { background: #f3f4f6; font-weight: 700; }
-
-/* --- 1) Remove all the horizontal lines/separators --- */
+/* Remove lines/separators */
 body form hr,
 body form .hr,
 body form .separator,
-body form .df-divider { display: none !important; height: 0 !important; }
+body form .df-divider { display: none !important; }
 
-body form table { border-collapse: collapse !important; }
-body form table, 
-body form tr, 
-body form td { border: 0 !important; }
-body .row, 
-body .df-row, 
-body .form-group { border: 0 !important; }
-
-/* --- 2) Section “cards” to group fields nicely --- */
-/* If DF lets you add a CSS class to a Section, put:  section-card  */
-/* These selectors also catch common DF wrappers automatically (fieldset/section). */
+/* Section cards */
 .section-card,
 body fieldset,
 body .df-section,
 body .section {
   position: relative;
-  background: #111;            /* panel background (dark theme) */
-  border: 1px solid #262626;   /* subtle border */
+  background: #111;
+  border: 1px solid #262626;
   border-radius: 16px;
-  padding: 22px 20px;
-  margin: 22px 0;
+  padding: 26px 22px;
+  margin: 26px 0;
   box-shadow: 0 12px 28px rgba(0,0,0,.25);
 }
-
-/* Top accent bar */
 .section-card::before,
 body fieldset::before,
 body .df-section::before,
@@ -133,53 +165,33 @@ body .section::before {
   left: 12px;
   right: 12px;
   height: 3px;
-  background: var(--primary);  /* matches your brand color */
+  background: var(--primary);
   border-radius: 999px;
 }
-
-/* Section titles (legend or h2) */
 .section-card > h2,
 body fieldset > legend,
 body .df-section > h2,
 body .section > h2 {
   margin: 8px 0 14px;
-  font-size: 1.25rem;
+  font-size: 1.5rem;
   font-weight: 700;
   color: #e5e7eb;
 }
 
-/* --- 3) Tidy layout inside each section --- */
-/* If DF allows adding a class to the container that holds the fields, use 'fields'. 
-   Otherwise these rules still help when rows are simple divs. */
+/* Section layout grid */
 .section-card .fields,
 body fieldset,
 body .df-section,
 body .section {
   display: grid;
-  gap: 16px;
+  gap: 18px;
 }
-@media (min-width: 900px){
+@media (min-width: 900px) {
   .section-card .fields,
   body fieldset,
   body .df-section,
-  body .section { grid-template-columns: 1fr 1fr; }
-  /* For any item you need full width, add 'full' in DF's CSS class for that row */
+  body .section {
+    grid-template-columns: 1fr 1fr;
+  }
   .full { grid-column: 1 / -1; }
 }
-
-/* Inputs look cleaner against dark background (keeps your white inputs) */
-body input[type="text"],
-body input[type="email"],
-body input[type="tel"],
-body input[type="number"],
-body input[type="date"],
-body input[type="time"],
-body input[type="url"],
-body select,
-body textarea {
-  background: #111;            /* slightly darker than pure white for dark theme */
-  color: #e5e7eb;
-  border: 1.2px solid #2b2b2b;
-}
-body input::placeholder,
-body textarea::placeholder { color: #9ca3af; }

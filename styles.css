@@ -1,407 +1,76 @@
-/* ===== Dynamic Forms – Starter Theme ===== */
-
-/* --- Force our look over DF defaults/validation --- */
-
-/* General inputs */
-body input[type="text"],
-body input[type="email"],
-body input[type="tel"],
-body input[type="number"],
-body input[type="date"],
-body input[type="time"],
-body input[type="url"],
-body select,
-body textarea {
-  width:100%;
-  height:44px;
-  border:1.5px solid #d1d5db !important;
-  border-radius:12px !important;
-  padding:10px 14px !important;
-  background:#fff !important;
-  font:inherit;
-  transition:border-color .15s, box-shadow .15s;
-}
-
-/* Focus */
-body input:focus,
-body select:focus,
-body textarea:focus {
-  outline:none !important;
-  border-color:#2563eb !important;
-  box-shadow:0 0 0 4px rgba(37,99,235,.18) !important;
-}
-
-/* REQUIRED + VALIDATION states DF often applies */
-body input[required],
-body select[required],
-body textarea[required],
-body .required input,
-body .required select,
-body .required textarea,
-body .input-validation-error,
-body .validationError input,
-body .validationError select,
-body .validationError textarea {
-  border-color:#d1d5db !important;          /* kill the red frame */
-  box-shadow:none !important;
-}
-
-/* Optional: make true errors show subtly, not screaming red */
-body .input-validation-error:focus,
-body .validationError input:focus,
-body .validationError select:focus,
-body .validationError textarea:focus {
-  border-color:#ef4444 !important;
-  box-shadow:0 0 0 4px rgba(239,68,68,.15) !important;
-}
-
-/* Labels, headings, spacing */
-body label{display:inline-block;font-weight:600;margin-bottom:6px;color:#1f2937;}
-body h2,.section-title{font-size:1.25rem;font-weight:700;color:#c8102e;margin:24px 0 12px;}
-body .field,.df-field,.form-group,.row,.dfRow,.df-row{margin:14px 0;}
-
-
+/* ===== Minimal "Cool" DF Theme ===== */
 :root{
-  /* TTU-ish vibe — change as you like */
-  --bg: #f7f7f8;
-  --panel-bg: #ffffff;
+  --bg: #f7f7fb;
+  --panel: #ffffff;
   --text: #1f2937;
   --muted: #6b7280;
   --border: #e5e7eb;
-  --primary: #c8102e;   /* TTU red */
+  --primary: #c8102e;   /* change me for brand color */
   --primary-600: #a50d26;
-  --focus: #2563eb;     /* accessible blue focus */
-  --radius: 16px;
-  --shadow: 0 10px 30px rgba(0,0,0,.06);
-  --font: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  --focus: #2563eb;
+  --radius: 14px;
+  --shadow: 0 10px 24px rgba(0,0,0,.06);
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial;
 }
 
-
-
-
-
-/* ===== Strong overrides for Dynamic Forms ===== */
-
-/* Layout + container */
-body #formContainer form,
-body #FormContainer form,
-body .df-form form,
-body form {
-  max-width: 920px;
-  margin: 32px auto;
-  padding: 28px;
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 16px;
-  box-shadow: 0 10px 30px rgba(0,0,0,.06);
+/* Page + container */
+html, body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.5; }
+#formContainer, #FormContainer, .df-form, body form {
+  max-width: 900px; margin: 32px auto; padding: 0 16px;
+}
+#formContainer form, #FormContainer form, .df-form form, body form {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px;
 }
 
-/* Section title */
-body h2, body .section-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #c8102e;
-  margin: 24px 0 12px;
-}
+/* Titles & section text */
+h1, .form-title { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 6px; }
+h2, .section-title { font-size: 1.25rem; font-weight: 700; color: var(--primary); margin: 22px 0 10px; }
+.description, .help-text, .section-desc { color: var(--muted); margin: 0 0 14px; }
 
-/* Field spacing */
-body .field, body .df-field, body .form-group, 
-body .row, body .dfRow, body .df-row {
-  margin: 14px 0;
-}
+/* Field blocks */
+.form-group, .df-field, .field, .row { margin: 14px 0; }
+label { display: inline-block; font-weight: 600; margin-bottom: 6px; }
+label.required::after { content: " *"; color: var(--primary); font-weight: 800; }
 
-/* Labels */
-body label {
-  display: inline-block;
-  font-weight: 600;
-  margin-bottom: 6px;
-  color: #1f2937;
+/* Inputs */
+input[type="text"], input[type="email"], input[type="tel"], input[type="number"],
+input[type="date"], input[type="time"], input[type="url"], select, textarea {
+  width: 100%; border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 14px; background: #fff; font: inherit;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
 }
-body label.required::after { content:" *"; color:#c8102e; font-weight:800; }
-
-/* Inputs (text/select/textarea) */
-body input[type="text"],
-body input[type="email"],
-body input[type="tel"],
-body input[type="number"],
-body input[type="date"],
-body input[type="time"],
-body input[type="url"],
-body select,
-body textarea {
-  width: 100%;
-  height: 44px;
-  border: 1.5px solid #d1d5db !important;   /* beat the red border */
-  border-radius: 12px !important;
-  padding: 10px 14px !important;
-  background: #fff !important;
-  font: inherit;
-  transition: border-color .15s ease, box-shadow .15s ease;
+input:focus, select:focus, textarea:focus {
+  outline: none; border-color: var(--focus); box-shadow: 0 0 0 4px rgba(37,99,235,.18);
 }
-
-/* Focus */
-body input:focus,
-body select:focus,
-body textarea:focus {
-  outline: none !important;
-  border-color: #2563eb !important;
-  box-shadow: 0 0 0 4px rgba(37,99,235,.18) !important;
-}
-
-/* Checkboxes / radios */
-body input[type="checkbox"],
-body input[type="radio"] { accent-color: #c8102e; }
-
-/* Helper & error text */
-body .field-hint, body small.help, body span.help { color:#6b7280; margin-top:6px; display:block; }
-body .field-error, body .validation-summary-errors, body span.error { color:#b91c1c; font-weight:600; }
-
-/* Buttons */
-body input[type="submit"],
-body button[type="submit"],
-body .df-submit, body .button-primary {
-  appearance: none;
-  border: 0 !important;
-  border-radius: 999px !important;
-  padding: 12px 18px !important;
-  background: #c8102e !important;
-  color: #fff !important;
-  font-weight: 700 !important;
-  cursor: pointer;
-  transition: transform .04s ease, background .15s ease;
-}
-body input[type="submit"]:hover,
-body button[type="submit"]:hover { background:#a50d26 !important; }
-body input[type="submit"]:active,
-body button[type="submit"]:active { transform: translateY(1px); }
-
-/* Optional: tighter rows with subtle separators */
-body hr, body .row-sep { border: 0; height: 1px; background: #eef0f2; margin: 18px 0; }
-
-/* (Optional) Two-column on desktop without editing markup */
-@media (min-width: 900px){
-  /* Many DF forms render fields in a table; make cells breathe */
-  body form table { width:100%; border-collapse:separate; border-spacing: 0 12px; }
-  body form td { vertical-align: top; }
-  /* If rows are div-based instead of table-based, this grid helps */
-  body .df-row, body .row { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
-  /* Any long field can be forced full-width by adding class 'full' in DF if available */
-  body .df-row .full, body .row .full { grid-column: 1 / -1; }
-}
-
-
-/* Page background + container */
-html, body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font);
-  line-height: 1.5;
-}
-
-/* If DF renders a single main wrapper, these help.
-   If your page already has a container, keep only the inner .df-card rules. */
-body > *:first-child {
-  display: block;
-}
-.df-wrap,
-#formContainer,
-#FormContainer,
-.df-form,
-main {
-  max-width: 920px;
-  margin: 40px auto;
-  padding: 0 16px;
-}
-
-/* Card look around the form */
-.df-card,
-form,
-#dfForm,
-#Form1 {
-  background: var(--panel-bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 28px;
-}
-
-/* Headings */
-h1, .form-title {
-  font-size: 1.75rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  margin: 0 0 8px;
-}
-h2, .section-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  margin: 24px 0 8px;
-}
-p.form-intro, .section-desc, .help-text, .description {
-  color: var(--muted);
-  margin: 0 0 16px;
-}
-
-/* Grid for fields (auto 1-column on mobile, 2-column on desktop) */
-.df-grid {
-  display: grid;
-  gap: 16px;
-}
-@media (min-width: 768px){
-  .df-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-.df-grid .full { grid-column: 1 / -1; } /* add class 'full' on long rows via DF settings if available */
-
-/* Labels + inputs */
-label {
-  display: inline-block;
-  font-weight: 600;
-  margin-bottom: 6px;
-}
-.required::after {
-  content: " *";
-  color: var(--primary);
-  font-weight: 800;
-}
-
-input[type="text"],
-input[type="email"],
-input[type="tel"],
-input[type="number"],
-input[type="date"],
-input[type="time"],
-input[type="url"],
-select,
-textarea {
-  width: 100%;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 12px 14px;
-  background: #fff;
-  font: inherit;
-  transition: border-color .15s ease, box-shadow .15s ease;
-}
-
-/* Focus states (accessible) */
-input:focus,
-select:focus,
-textarea:focus {
-  outline: none;
-  border-color: var(--focus);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--focus) 20%, transparent);
-}
-
-/* Placeholder color */
 ::placeholder { color: #9ca3af; }
 
-/* Helper/error text */
-.field-hint,
-small.help,
-span.help {
-  display: block;
-  color: var(--muted);
-  margin-top: 6px;
-}
-.field-error,
-.validation-summary-errors,
-span.error {
-  color: #b91c1c;
-  margin-top: 6px;
-  font-weight: 600;
-}
-input.error, select.error, textarea.error {
-  border-color: #ef4444 !important;
-  box-shadow: 0 0 0 4px rgba(239,68,68,.15);
-}
+/* Radios & checkboxes */
+input[type="radio"], input[type="checkbox"] { accent-color: var(--primary); }
 
-/* Checkboxes & radios */
-input[type="checkbox"],
-input[type="radio"] {
-  accent-color: var(--primary); /* modern browsers */
-}
-
-/* Groups of options */
-.option-group, .checkbox-list, .radio-list {
-  display: grid;
-  gap: 10px;
-}
-.option-item, .checkbox, .radio {
-  display: grid;
-  grid-template-columns: 18px auto;
-  align-items: start;
-  gap: 10px;
-}
+/* Help & error */
+.small, small, .field-hint { color: var(--muted); display: block; margin-top: 6px; }
+.validation-summary-errors, .field-error, .error { color: #b91c1c; font-weight: 600; }
 
 /* Buttons */
-button,
-input[type="submit"],
-.df-submit,
-.df-button-primary {
-  appearance: none;
-  border: 0;
-  border-radius: 999px;
-  padding: 12px 18px;
-  background: var(--primary);
-  color: #fff;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform .04s ease, background .15s ease;
+button, .button, input[type="submit"] {
+  appearance: none; border: 0; border-radius: 999px;
+  padding: 12px 18px; background: var(--primary); color: #fff; font-weight: 700;
+  cursor: pointer; transition: transform .04s ease, background .15s ease, box-shadow .15s ease;
 }
-button:hover,
-input[type="submit"]:hover,
-.df-submit:hover { background: var(--primary-600); }
-button:active,
-input[type="submit"]:active { transform: translateY(1px); }
+button:hover, .button:hover, input[type="submit"]:hover { background: var(--primary-600); }
+button:active, .button:active, input[type="submit"]:active { transform: translateY(1px); }
+.df-actions, .button-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
 
-.df-actions,
-.button-row {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 20px;
-}
+/* Soft separators */
+hr { border: 0; height: 1px; background: var(--border); margin: 18px 0; }
 
-/* Secondary button */
-.df-button-secondary,
-button.secondary {
-  background: #111827;
-}
+/* Optional: quick 2-column utility. Wrap a group in .df-2col (if DF lets you add a class). */
+.df-2col { display: grid; gap: 16px; }
+@media (min-width: 768px){ .df-2col { grid-template-columns: 1fr 1fr; } }
+.df-2col .full { grid-column: 1 / -1; }
 
-/* Section separators (optional) */
-.hr {
-  height: 1px;
-  background: var(--border);
-  margin: 24px 0;
-}
-
-/* Tables (if you have any review/summary tables) */
-table {
-  width: 100%;
-  border-collapse: collapse;
-  border-radius: 12px;
-  overflow: hidden;
-}
-th, td {
-  border-bottom: 1px solid var(--border);
-  padding: 12px 14px;
-  text-align: left;
-}
-thead th {
-  background: #f3f4f6;
-  font-weight: 700;
-}
-
-/* File upload inputs often need a little breathing room */
-input[type="file"] {
-  display: block;
-  padding: 8px 0;
-}
-
-/* Print friendliness (optional) */
-@media print {
-  body { background: #fff; }
-  .df-card, form { box-shadow: none; border: 0; padding: 0; }
-  .df-actions { display: none; }
-}
+/* Tables (for review/summary) */
+table { width: 100%; border-collapse: collapse; border-radius: 12px; overflow: hidden; }
+th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+thead th { background: #f3f4f6; font-weight: 700; }

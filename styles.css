@@ -14,6 +14,12 @@
   --font: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
 }
 
+/* TEMP: remove after testing */
+html, body { background:#fff7f7 !important; }
+h1, h2, h3, label { color:#c8102e !important; }
+input, select, textarea { outline:3px solid #c8102e !important; }
+
+
 /* Page background + container */
 html, body {
   background: var(--bg);

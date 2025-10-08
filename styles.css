@@ -1,4 +1,66 @@
 /* ===== Dynamic Forms – Starter Theme ===== */
+
+/* --- Force our look over DF defaults/validation --- */
+
+/* General inputs */
+body input[type="text"],
+body input[type="email"],
+body input[type="tel"],
+body input[type="number"],
+body input[type="date"],
+body input[type="time"],
+body input[type="url"],
+body select,
+body textarea {
+  width:100%;
+  height:44px;
+  border:1.5px solid #d1d5db !important;
+  border-radius:12px !important;
+  padding:10px 14px !important;
+  background:#fff !important;
+  font:inherit;
+  transition:border-color .15s, box-shadow .15s;
+}
+
+/* Focus */
+body input:focus,
+body select:focus,
+body textarea:focus {
+  outline:none !important;
+  border-color:#2563eb !important;
+  box-shadow:0 0 0 4px rgba(37,99,235,.18) !important;
+}
+
+/* REQUIRED + VALIDATION states DF often applies */
+body input[required],
+body select[required],
+body textarea[required],
+body .required input,
+body .required select,
+body .required textarea,
+body .input-validation-error,
+body .validationError input,
+body .validationError select,
+body .validationError textarea {
+  border-color:#d1d5db !important;          /* kill the red frame */
+  box-shadow:none !important;
+}
+
+/* Optional: make true errors show subtly, not screaming red */
+body .input-validation-error:focus,
+body .validationError input:focus,
+body .validationError select:focus,
+body .validationError textarea:focus {
+  border-color:#ef4444 !important;
+  box-shadow:0 0 0 4px rgba(239,68,68,.15) !important;
+}
+
+/* Labels, headings, spacing */
+body label{display:inline-block;font-weight:600;margin-bottom:6px;color:#1f2937;}
+body h2,.section-title{font-size:1.25rem;font-weight:700;color:#c8102e;margin:24px 0 12px;}
+body .field,.df-field,.form-group,.row,.dfRow,.df-row{margin:14px 0;}
+
+
 :root{
   /* TTU-ish vibe — change as you like */
   --bg: #f7f7f8;
@@ -13,6 +75,10 @@
   --shadow: 0 10px 30px rgba(0,0,0,.06);
   --font: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
 }
+
+
+
+
 
 /* ===== Strong overrides for Dynamic Forms ===== */
 

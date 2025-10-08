@@ -14,10 +14,114 @@
   --font: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
 }
 
-/* TEMP: remove after testing */
-html, body { background:#fff7f7 !important; }
-h1, h2, h3, label { color:#c8102e !important; }
-input, select, textarea { outline:3px solid #c8102e !important; }
+/* ===== Strong overrides for Dynamic Forms ===== */
+
+/* Layout + container */
+body #formContainer form,
+body #FormContainer form,
+body .df-form form,
+body form {
+  max-width: 920px;
+  margin: 32px auto;
+  padding: 28px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.06);
+}
+
+/* Section title */
+body h2, body .section-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #c8102e;
+  margin: 24px 0 12px;
+}
+
+/* Field spacing */
+body .field, body .df-field, body .form-group, 
+body .row, body .dfRow, body .df-row {
+  margin: 14px 0;
+}
+
+/* Labels */
+body label {
+  display: inline-block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #1f2937;
+}
+body label.required::after { content:" *"; color:#c8102e; font-weight:800; }
+
+/* Inputs (text/select/textarea) */
+body input[type="text"],
+body input[type="email"],
+body input[type="tel"],
+body input[type="number"],
+body input[type="date"],
+body input[type="time"],
+body input[type="url"],
+body select,
+body textarea {
+  width: 100%;
+  height: 44px;
+  border: 1.5px solid #d1d5db !important;   /* beat the red border */
+  border-radius: 12px !important;
+  padding: 10px 14px !important;
+  background: #fff !important;
+  font: inherit;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+/* Focus */
+body input:focus,
+body select:focus,
+body textarea:focus {
+  outline: none !important;
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 4px rgba(37,99,235,.18) !important;
+}
+
+/* Checkboxes / radios */
+body input[type="checkbox"],
+body input[type="radio"] { accent-color: #c8102e; }
+
+/* Helper & error text */
+body .field-hint, body small.help, body span.help { color:#6b7280; margin-top:6px; display:block; }
+body .field-error, body .validation-summary-errors, body span.error { color:#b91c1c; font-weight:600; }
+
+/* Buttons */
+body input[type="submit"],
+body button[type="submit"],
+body .df-submit, body .button-primary {
+  appearance: none;
+  border: 0 !important;
+  border-radius: 999px !important;
+  padding: 12px 18px !important;
+  background: #c8102e !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+  transition: transform .04s ease, background .15s ease;
+}
+body input[type="submit"]:hover,
+body button[type="submit"]:hover { background:#a50d26 !important; }
+body input[type="submit"]:active,
+body button[type="submit"]:active { transform: translateY(1px); }
+
+/* Optional: tighter rows with subtle separators */
+body hr, body .row-sep { border: 0; height: 1px; background: #eef0f2; margin: 18px 0; }
+
+/* (Optional) Two-column on desktop without editing markup */
+@media (min-width: 900px){
+  /* Many DF forms render fields in a table; make cells breathe */
+  body form table { width:100%; border-collapse:separate; border-spacing: 0 12px; }
+  body form td { vertical-align: top; }
+  /* If rows are div-based instead of table-based, this grid helps */
+  body .df-row, body .row { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+  /* Any long field can be forced full-width by adding class 'full' in DF if available */
+  body .df-row .full, body .row .full { grid-column: 1 / -1; }
+}
 
 
 /* Page background + container */

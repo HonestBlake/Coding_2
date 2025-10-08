@@ -1,16 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
 /* ===== Minimal "Cool" DF Theme ===== */
 :root{
-  --bg: #f7f7fb;
+  --bg: #000000;
   --panel: #ffffff;
   --text: #1f2937;
   --muted: #6b7280;
-  --border: #e5e7eb;
+  --border: #3f3f3f;
   --primary: #c8102e;   /* change me for brand color */
   --primary-600: #a50d26;
   --focus: #2563eb;
   --radius: 14px;
   --shadow: 0 10px 24px rgba(0,0,0,.06);
-  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial;
+  --font: "Poppins", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 /* Page + container */
@@ -37,7 +39,7 @@ label.required::after { content: " *"; color: var(--primary); font-weight: 800; 
 input[type="text"], input[type="email"], input[type="tel"], input[type="number"],
 input[type="date"], input[type="time"], input[type="url"], select, textarea {
   width: 100%; border: 1px solid var(--border); border-radius: 12px;
-  padding: 12px 14px; background: #db1e1e; font: inherit;
+  padding: 12px 14px; background: #ffffff; font: inherit;
   transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
 }
 input:focus, select:focus, textarea:focus {

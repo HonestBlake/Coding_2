@@ -12,8 +12,22 @@
   --focus: #2563eb;
   --radius: 14px;
   --shadow: 0 10px 24px rgba(0,0,0,.06);
-  --font: "Poppins", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
+
+/* Apply font to page + form containers */
+html, body,
+#formContainer, #FormContainer, .df-form, form {
+  font-family: var(--font) !important;
+}
+
+/* Make sure controls and headings inherit it */
+h1, h2, h3, h4, h5, h6,
+label, p, span, a, li, th, td,
+input, select, textarea, button {
+  font-family: inherit !important;
+}
+
 
 /* Page + container */
 html, body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.5; }

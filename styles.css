@@ -90,3 +90,95 @@ hr { border: 0; height: 1px; background: var(--border); margin: 18px 0; }
 table { width: 100%; border-collapse: collapse; border-radius: 12px; overflow: hidden; }
 th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; }
 thead th { background: #f3f4f6; font-weight: 700; }
+
+/* --- 1) Remove all the horizontal lines/separators --- */
+body form hr,
+body form .hr,
+body form .separator,
+body form .df-divider { display: none !important; height: 0 !important; }
+
+body form table { border-collapse: collapse !important; }
+body form table, 
+body form tr, 
+body form td { border: 0 !important; }
+body .row, 
+body .df-row, 
+body .form-group { border: 0 !important; }
+
+/* --- 2) Section “cards” to group fields nicely --- */
+/* If DF lets you add a CSS class to a Section, put:  section-card  */
+/* These selectors also catch common DF wrappers automatically (fieldset/section). */
+.section-card,
+body fieldset,
+body .df-section,
+body .section {
+  position: relative;
+  background: #111;            /* panel background (dark theme) */
+  border: 1px solid #262626;   /* subtle border */
+  border-radius: 16px;
+  padding: 22px 20px;
+  margin: 22px 0;
+  box-shadow: 0 12px 28px rgba(0,0,0,.25);
+}
+
+/* Top accent bar */
+.section-card::before,
+body fieldset::before,
+body .df-section::before,
+body .section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12px;
+  right: 12px;
+  height: 3px;
+  background: var(--primary);  /* matches your brand color */
+  border-radius: 999px;
+}
+
+/* Section titles (legend or h2) */
+.section-card > h2,
+body fieldset > legend,
+body .df-section > h2,
+body .section > h2 {
+  margin: 8px 0 14px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #e5e7eb;
+}
+
+/* --- 3) Tidy layout inside each section --- */
+/* If DF allows adding a class to the container that holds the fields, use 'fields'. 
+   Otherwise these rules still help when rows are simple divs. */
+.section-card .fields,
+body fieldset,
+body .df-section,
+body .section {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 900px){
+  .section-card .fields,
+  body fieldset,
+  body .df-section,
+  body .section { grid-template-columns: 1fr 1fr; }
+  /* For any item you need full width, add 'full' in DF's CSS class for that row */
+  .full { grid-column: 1 / -1; }
+}
+
+/* Inputs look cleaner against dark background (keeps your white inputs) */
+body input[type="text"],
+body input[type="email"],
+body input[type="tel"],
+body input[type="number"],
+body input[type="date"],
+body input[type="time"],
+body input[type="url"],
+body select,
+body textarea {
+  background: #111;            /* slightly darker than pure white for dark theme */
+  color: #e5e7eb;
+  border: 1.2px solid #2b2b2b;
+}
+body input::placeholder,
+body textarea::placeholder { color: #9ca3af; }

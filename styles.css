@@ -2,9 +2,9 @@
 
 /* ===== Minimal "Cool" DF Theme ===== */
 :root{
-  --bg: #000000;
-  --panel: #ffffff;
-  --text: #1f2937;
+  --bg: #484848;
+  --panel: #000000;
+  --text: #ffffff;
   --muted: #6b7280;
   --border: #3f3f3f;
   --primary: #c8102e;   /* change me for brand color */

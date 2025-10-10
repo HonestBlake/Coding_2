@@ -208,27 +208,20 @@ input.signature, input[type="text"].signature{ height:160px; background:#000; }
 }
 
 
-/* === Force size of question prompt text (first column) === */
-#FormContainer table[role="presentation"] td.verAlignTop,
-#FormContainer table[role="presentation"] td.label,
-#FormContainer table[role="presentation"] th[scope="row"],
-#formContainer  table[role="presentation"] td.verAlignTop {
-  /* kill any inline font sizes DF might inject */
-  font-size: 2rem !important;
+/* Force size/style of question prompt text (left column) */
+#DynamicFormPanel #FormPage td.verAlignTop,
+#DynamicFormPanel #FormPage td.verAlignTop *,
+#Form1 #FormPage td.verAlignTop,
+#Form1 #FormPage td.verAlignTop * {
+  font-size: 1.2rem !important;   /* adjust to taste */
   font-weight: 700 !important;
   color: #ffffff !important;
   line-height: 1.35 !important;
 }
 
-/* If DF nests spans/divs with their own inline sizes, normalize them */
-#FormContainer table[role="presentation"] td.verAlignTop *,
-#FormContainer table[role="presentation"] td.label * {
+/* If any prompts are wrapped by DF with ids like i-xxxxx, hit them too */
+#FormPage td.verAlignTop > div[id^="i-"] {
   font-size: inherit !important;
   font-weight: inherit !important;
   color: inherit !important;
 }
-
-/* Keep answer-choice labels (radio/checkbox) normal size */
-#FormContainer .radio-list label,
-#FormContainer .checkbox-list label,
-#FormContainer .d

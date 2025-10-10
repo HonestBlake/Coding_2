@@ -74,9 +74,9 @@ html, body {
   display: inline-block;
   font-weight: 600;
   margin-bottom: 6px;
-  font-size: 1.05rem;
+  font-size: 1.2rem;
 }
-label.required::after { content: " *"; color: var(--primary); font-weight: 800; }
+label.required::after { content: " *"; color: var(--primary); font-weight: 800; font-size: 1.2 rem;}
 
 /* Inputs */
 #formContainer input[type="text"],
@@ -112,7 +112,7 @@ body form input[type="url"], body form input[type="password"], body form select,
   background: #111;
   color: #fff;
   font: inherit;
-  font-size: 1.05rem;
+  font-size: .5 rem;
   transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
   -webkit-appearance: none;
   appearance: none;
@@ -196,11 +196,11 @@ button, .button, input[type="submit"] {
   appearance: none;
   border: 0;
   border-radius: 999px;
-  padding: 14px 22px;
+  padding: 10px 18px;
   background: var(--primary);
   color: #fff;
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: .95 rem;
   cursor: pointer;
   transition: transform .04s ease, background .15s ease, box-shadow .15s ease;
 }
@@ -229,6 +229,43 @@ body form hr,
 body form .hr,
 body form .separator,
 body form .df-divider { display: none !important; }
+
+/* Signature field wrapper */
+.df-signature, .signature, .signature-pad, .sig-pad {
+  background: #0f0f0f;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px;
+}
+
+/* The actual signature canvas */
+.df-signature canvas,
+.signature canvas,
+.signature-pad canvas,
+.sig-pad canvas,
+canvas.signature {
+  display: block;
+  width: 100% !important;
+  height: 160px !important;   /* adjust to taste */
+  background: #000;           /* matches form panel */
+  border-radius: 8px;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Hide placeholder overlays some widgets inject */
+.df-signature .placeholder,
+.signature .placeholder,
+.signature-pad .placeholder,
+.sig-pad .placeholder {
+  display: none !important;
+}
+
+input.signature, input[type="text"].signature {
+  height: 160px;
+  background: #000;
+}
+
 
 /* Section cards */
 .section-card,

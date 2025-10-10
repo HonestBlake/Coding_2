@@ -13,10 +13,10 @@
   --radius: 14px;
   --shadow: 0 10px 24px rgba(0, 0, 0, .25);
   --font: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-size: 18px; /* base size for the whole form */
+  --font-size: 18px;
 }
 
-/* Apply font globally */
+/* ===== Base / Scope to forms ===== */
 html, body {
   background: var(--bg);
   color: var(--text);
@@ -25,12 +25,9 @@ html, body {
   line-height: 1.6;
 }
 
-/* Make sure all text inherits the same font */
-#formContainer, #FormContainer, .df-form, form,
-h1, h2, h3, h4, h5, h6,
-label, p, span, a, li, th, td,
-input, select, textarea, button {
+#formContainer, #FormContainer, .df-form, body form {
   font-family: var(--font) !important;
+  color: var(--text);
 }
 
 /* Container / layout */
@@ -47,20 +44,24 @@ input, select, textarea, button {
   padding: 32px;
 }
 
-/* Headings & section titles */
-h1, .form-title {
-  font-size: 2rem;           /* ~32px */
+/* Headings & section titles (scoped so global h1s elsewhere aren’t hit) */
+#formContainer h1, #FormContainer h1, .df-form h1, body form h1,
+#formContainer .form-title, .df-form .form-title {
+  font-size: 2rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   margin: 0 0 8px;
 }
-h2, .section-title {
-  font-size: 1.5rem;         /* ~24px */
+#formContainer h2, #FormContainer h2, .df-form h2, body form h2,
+#formContainer .section-title, .df-form .section-title {
+  font-size: 1.5rem;
   font-weight: 700;
   color: var(--primary);
   margin: 24px 0 12px;
 }
-.description, .help-text, .section-desc {
+#formContainer .description, .df-form .description,
+#formContainer .help-text, .df-form .help-text,
+#formContainer .section-desc, .df-form .section-desc {
   color: var(--muted);
   margin: 0 0 18px;
   font-size: 1rem;
@@ -68,21 +69,42 @@ h2, .section-title {
 
 /* Field spacing & labels */
 .form-group, .df-field, .field, .row { margin: 18px 0; }
-label {
+
+#formContainer label, #FormContainer label, .df-form label, body form label {
   display: inline-block;
   font-weight: 600;
   margin-bottom: 6px;
   font-size: 1.05rem;
 }
-label.required::after {
-  content: " *";
-  color: var(--primary);
-  font-weight: 800;
-}
+label.required::after { content: " *"; color: var(--primary); font-weight: 800; }
 
 /* Inputs */
-input[type="text"], input[type="email"], input[type="tel"], input[type="number"],
-input[type="date"], input[type="time"], input[type="url"], select, textarea {
+#formContainer input[type="text"],
+#formContainer input[type="email"],
+#formContainer input[type="tel"],
+#formContainer input[type="number"],
+#formContainer input[type="date"],
+#formContainer input[type="time"],
+#formContainer input[type="url"],
+#formContainer input[type="password"],
+#formContainer select,
+#formContainer textarea,
+#FormContainer input[type="text"],
+#FormContainer input[type="email"],
+#FormContainer input[type="tel"],
+#FormContainer input[type="number"],
+#FormContainer input[type="date"],
+#FormContainer input[type="time"],
+#FormContainer input[type="url"],
+#FormContainer input[type="password"],
+#FormContainer select,
+#FormContainer textarea,
+.df-form input[type="text"], .df-form input[type="email"], .df-form input[type="tel"],
+.df-form input[type="number"], .df-form input[type="date"], .df-form input[type="time"],
+.df-form input[type="url"], .df-form input[type="password"], .df-form select, .df-form textarea,
+body form input[type="text"], body form input[type="email"], body form input[type="tel"],
+body form input[type="number"], body form input[type="date"], body form input[type="time"],
+body form input[type="url"], body form input[type="password"], body form select, body form textarea {
   width: 100%;
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -92,23 +114,82 @@ input[type="date"], input[type="time"], input[type="url"], select, textarea {
   font: inherit;
   font-size: 1.05rem;
   transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+  -webkit-appearance: none;
+  appearance: none;
 }
-input:focus, select:focus, textarea:focus {
+
+#formContainer input:focus,
+#formContainer select:focus,
+#formContainer textarea:focus,
+#FormContainer input:focus, #FormContainer select:focus, #FormContainer textarea:focus,
+.df-form input:focus, .df-form select:focus, .df-form textarea:focus,
+body form input:focus, body form select:focus, body form textarea:focus {
   outline: none;
   border-color: var(--focus);
   box-shadow: 0 0 0 4px rgba(37,99,235,.18);
 }
+
 ::placeholder { color: #9ca3af; }
+
+/* Select: custom arrow */
+#formContainer select, #FormContainer select, .df-form select, body form select {
+  background-image:
+    url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M5 7l5 6 5-6' stroke='%23d1d5db' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 20px 20px;
+  padding-right: 44px;
+}
+
+/* Textarea */
+#formContainer textarea, #FormContainer textarea, .df-form textarea, body form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* File input (pretty) */
+input[type="file"] {
+  border: 1px dashed var(--border);
+  background: #0f0f0f;
+  padding: 18px;
+  border-radius: 12px;
+}
+input[type="file"]::-webkit-file-upload-button,
+input[type="file"]::file-selector-button {
+  border: 0;
+  margin-right: 12px;
+  border-radius: 999px;
+  padding: 10px 16px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
 
 /* Radios & checkboxes */
 input[type="radio"], input[type="checkbox"] {
   accent-color: var(--primary);
-  transform: scale(1.2);
+  transform: scale(1.15);
+}
+.df-choice-group, .choice-group, .option-list, .checkbox-list, .radio-list {
+  display: grid;
+  gap: 10px;
+}
+
+/* Disabled / readonly */
+input[disabled], select[disabled], textarea[disabled],
+input[readonly], select[readonly], textarea[readonly] {
+  opacity: .6;
+  cursor: not-allowed;
 }
 
 /* Error/help text */
 .small, small, .field-hint { color: var(--muted); display: block; margin-top: 6px; font-size: 0.95rem; }
-.validation-summary-errors, .field-error, .error { color: #b91c1c; font-weight: 600; font-size: 0.95rem; }
+.validation-summary-errors, .field-error, .error { color: #fca5a5; font-weight: 600; font-size: 0.95rem; }
+.field-error input, .field-error select, .field-error textarea { border-color: #b91c1c !important; }
+
+/* Success state (optional utility) */
+.is-valid input, .is-valid select, .is-valid textarea { border-color: #16a34a !important; }
 
 /* Buttons */
 button, .button, input[type="submit"] {
@@ -123,17 +204,24 @@ button, .button, input[type="submit"] {
   cursor: pointer;
   transition: transform .04s ease, background .15s ease, box-shadow .15s ease;
 }
-button:hover, .button:hover, input[type="submit"]:hover {
-  background: var(--primary-600);
-}
-button:active, .button:active, input[type="submit"]:active {
-  transform: translateY(1px);
-}
+button:hover, .button:hover, input[type="submit"]:hover { background: var(--primary-600); }
+button:active, .button:active, input[type="submit"]:active { transform: translateY(1px); }
+
 .df-actions, .button-row {
   display: flex;
   gap: 14px;
   flex-wrap: wrap;
   margin-top: 22px;
+}
+
+/* Sticky actions bar (add .sticky-actions on .df-actions to enable) */
+.sticky-actions {
+  position: sticky;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, var(--panel) 22%);
+  padding-top: 12px;
+  margin-top: 32px;
+  z-index: 2;
 }
 
 /* Remove lines/separators */
@@ -195,3 +283,40 @@ body .section {
   }
   .full { grid-column: 1 / -1; }
 }
+
+/* Inline helpers (apply to a wrapper around fields) */
+.inline-2 { display: grid; gap: 16px; grid-template-columns: 1fr; }
+.inline-3 { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 820px) {
+  .inline-2 { grid-template-columns: 1fr 1fr; }
+  .inline-3 { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+/* Table (if forms render summary tables) */
+.df-table, table.df, .df-summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #0f0f0f;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.df-table th, .df-table td, table.df th, table.df td, .df-summary-table th, .df-summary-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #1f1f1f;
+}
+.df-table th, table.df th, .df-summary-table th { text-align: left; color: #e5e7eb; font-weight: 700; }
+.df-table tr:hover, table.df tr:hover, .df-summary-table tr:hover { background: #151515; }
+
+/* Progress / steps (optional) */
+.df-steps { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+.df-steps .step {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #0f0f0f;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: .95rem;
+}
+.df-steps .step.is-active { color: #fff; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(200,16,46,.15); }

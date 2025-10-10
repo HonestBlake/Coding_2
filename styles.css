@@ -213,8 +213,8 @@ input.signature, input[type="text"].signature{ height:160px; background:#000; }
 #DynamicFormPanel #FormPage td.verAlignTop *,
 #Form1 #FormPage td.verAlignTop,
 #Form1 #FormPage td.verAlignTop * {
-  font-size: 1.2rem !important;   /* adjust to taste */
-  font-weight: 700 !important;
+  font-size: 1.1rem !important;   /* adjust to taste */
+  font-weight: 600 !important;
   color: #ffffff !important;
   line-height: 1.35 !important;
 }

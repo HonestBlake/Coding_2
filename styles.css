@@ -1,10 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
 
-/* ===== Modern TTU-style DF Theme (dark) ===== */
+/* ================================
+   0) THEME TOKENS
+==================================*/
 :root{
   --bg:#484848;
-  --panel:#000;
-  --text:#fff;
+  --panel:#000000;
+  --text:#ffffff;
   --muted:#9ca3af;
   --border:#3f3f3f;
   --primary:#c8102e;
@@ -13,22 +15,25 @@
   --radius:14px;
   --shadow:0 10px 24px rgba(0,0,0,.25);
   --font:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --font-size:18px;
+  --font-size:18px; /* base scale */
 }
 
-/* Base */
-html,body{
+/* ================================
+   1) BASE / CONTAINER
+==================================*/
+html, body{
   background:var(--bg);
   color:var(--text);
   font-family:var(--font);
   font-size:var(--font-size);
   line-height:1.6;
 }
-#FormContainer, #formContainer, .df-form, body form{ font-family:var(--font) !important; color:var(--text); }
-
-/* Layout/container */
 #FormContainer, #formContainer, .df-form, body form{
-  max-width:900px; margin:40px auto; padding:0 16px;
+  font-family:var(--font) !important;
+  color:var(--text);
+  max-width:900px;
+  margin:40px auto;
+  padding:0 16px;
 }
 #FormContainer form, #formContainer form, .df-form form, body form{
   background:var(--panel);
@@ -38,29 +43,84 @@ html,body{
   padding:32px;
 }
 
-/* Headings */
-#FormContainer h1, #formContainer h1, .df-form h1, body form h1,
-#FormContainer .form-title, .df-form .form-title{
-  font-size:2rem; font-weight:800; letter-spacing:-.02em; margin:0 0 8px;
+/* ================================
+   2) HEADINGS (TTU RED)
+   (kept specific and !important to beat DF inline styles)
+==================================*/
+#FormContainer h1, #FormPage h1,
+#FormContainer h2, #FormPage h2,
+#FormContainer h3, #FormPage h3,
+#FormContainer .section-title, #FormContainer .form-title{
+  color:var(--primary) !important;
+  font-weight:800 !important;
+  letter-spacing:-0.02em;
 }
-#FormContainer h2, #formContainer h2, .df-form h2, body form h2,
-#FormContainer .section-title, .df-form .section-title{
-  font-size:1.5rem; font-weight:700; color:var(--primary); margin:24px 0 12px;
+#FormContainer h1, #FormPage h1{
+  font-size:2rem !important;
+  margin-bottom:10px;
+}
+#FormContainer h2, #FormPage h2{
+  font-size:1.5rem !important;
+  margin-top:32px !important;
+  margin-bottom:12px !important;
 }
 #FormContainer .description, .df-form .description,
 #FormContainer .help-text, .df-form .help-text,
 #FormContainer .section-desc, .df-form .section-desc{
-  color:var(--muted); margin:0 0 18px; font-size:1rem;
+  color:var(--muted);
+  margin:0 0 18px;
+  font-size:1rem;
 }
 
-/* Field spacing & labels (answer-choice labels use their own size below) */
+/* ================================
+   3) QUESTION PROMPTS (LEFT COLUMN)
+   Targets DF table layout without touching headings.
+==================================*/
+#DynamicFormPanel #FormPage td.verAlignTop,
+#DynamicFormPanel #FormPage td.verAlignTop *{
+  font-size:1.2rem !important;
+  font-weight:700 !important;
+  color:#ffffff !important;
+  line-height:1.35 !important;
+}
+/* Normalize DF “i-xxxxx” wrapper divs if present */
+#FormPage td.verAlignTop > div[id^="i-"]{
+  font-size:inherit !important;
+  font-weight:inherit !important;
+  color:inherit !important;
+}
+
+/* ================================
+   4) FIELD WRAPPERS / LABELS
+==================================*/
 .form-group, .df-field, .field, .row{ margin:18px 0; }
-#FormContainer label, #formContainer label, .df-form label, body form label{
-  display:inline-block; font-weight:600; margin-bottom:6px; font-size:1.1rem;
-}
-label.required::after{ content:" *"; color:var(--primary); font-weight:800; }
 
-/* Inputs & selects */
+#FormContainer label, #formContainer label, .df-form label, body form label{
+  display:inline-block;
+  font-weight:600;
+  margin-bottom:6px;
+  font-size:1.1rem;
+}
+label.required::after{
+  content:" *";
+  color:var(--primary);
+  font-weight:800;
+}
+
+/* Keep radio/checkbox option labels readable */
+#FormContainer .radio-list label,
+#FormContainer .checkbox-list label,
+#FormContainer .df-choice-group label,
+#formContainer .radio-list label,
+#formContainer .checkbox-list label,
+.df-form .df-choice-group label{
+  font-size:1rem !important;
+  font-weight:600;
+}
+
+/* ================================
+   5) INPUTS / SELECTS / TEXTAREA
+==================================*/
 #FormContainer input[type="text"], #FormContainer input[type="email"], #FormContainer input[type="tel"],
 #FormContainer input[type="number"], #FormContainer input[type="date"], #FormContainer input[type="time"],
 #FormContainer input[type="url"], #FormContainer input[type="password"], #FormContainer select, #FormContainer textarea,
@@ -70,97 +130,137 @@ label.required::after{ content:" *"; color:var(--primary); font-weight:800; }
 .df-form input[type="text"], .df-form input[type="email"], .df-form input[type="tel"],
 .df-form input[type="number"], .df-form input[type="date"], .df-form input[type="time"],
 .df-form input[type="url"], .df-form input[type="password"], .df-form select, .df-form textarea{
-  width:100%; border:1px solid var(--border); border-radius:12px;
-  padding:14px 16px; background:#111; color:#fff; font:inherit; font-size:1.05rem;
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px 16px;
+  background:#111;
+  color:#fff;
+  font:inherit;
+  font-size:1.05rem;
   transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;
   -webkit-appearance:none; appearance:none;
 }
 #FormContainer input:focus, #FormContainer select:focus, #FormContainer textarea:focus,
 #formContainer input:focus, #formContainer select:focus, #formContainer textarea:focus,
 .df-form input:focus, .df-form select:focus, .df-form textarea:focus{
-  outline:none; border-color:var(--focus); box-shadow:0 0 0 4px rgba(37,99,235,.18);
+  outline:none;
+  border-color:var(--focus);
+  box-shadow:0 0 0 4px rgba(37,99,235,.18);
 }
 ::placeholder{ color:#9ca3af; }
 
-/* Select arrow */
-#FormContainer select, #formContainer select, .df-form select, body form select{
+/* Custom select arrow */
+#FormContainer select, #formContainer select, .df-form select{
   background-image:url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M5 7l5 6 5-6' stroke='%23d1d5db' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat:no-repeat; background-position:right 12px center; background-size:20px 20px; padding-right:44px;
+  background-repeat:no-repeat;
+  background-position:right 12px center;
+  background-size:20px 20px;
+  padding-right:44px;
 }
 
-/* Textarea */
-#FormContainer textarea, #formContainer textarea, .df-form textarea{ min-height:120px; resize:vertical; }
-
-/* File input */
-input[type="file"]{ border:1px dashed var(--border); background:#0f0f0f; padding:18px; border-radius:12px; }
-input[type="file"]::-webkit-file-upload-button, input[type="file"]::file-selector-button{
-  border:0; margin-right:12px; border-radius:999px; padding:10px 16px; background:var(--primary); color:#fff; font-weight:700; cursor:pointer;
+/* Textarea sizing */
+#FormContainer textarea, #formContainer textarea, .df-form textarea{
+  min-height:120px;
+  resize:vertical;
 }
 
 /* Radios & checkboxes */
-input[type="radio"], input[type="checkbox"]{ accent-color:var(--primary); transform:scale(1.15); }
-.df-choice-group, .choice-group, .option-list, .checkbox-list, .radio-list{ display:grid; gap:10px; }
+input[type="radio"], input[type="checkbox"]{
+  accent-color:var(--primary);
+  transform:scale(1.15);
+}
+.df-choice-group, .choice-group, .option-list, .checkbox-list, .radio-list{
+  display:grid;
+  gap:10px;
+}
 
-/* Disabled/readonly */
+/* Disabled / readonly */
 input[disabled], select[disabled], textarea[disabled],
-input[readonly], select[readonly], textarea[readonly]{ opacity:.6; cursor:not-allowed; }
+input[readonly], select[readonly], textarea[readonly]{
+  opacity:.6; cursor:not-allowed;
+}
 
-/* Help & errors */
-.small, small, .field-hint{ color:var(--muted); display:block; margin-top:6px; font-size:.95rem; }
-.validation-summary-errors, .field-error, .error{ color:#fca5a5; font-weight:600; font-size:.95rem; }
-.field-error input, .field-error select, .field-error textarea{ border-color:#b91c1c !important; }
+/* Help & error states */
+.small, small, .field-hint{
+  color:var(--muted); display:block; margin-top:6px; font-size:.95rem;
+}
+.validation-summary-errors, .field-error, .error{
+  color:#fca5a5; font-weight:600; font-size:.95rem;
+}
+.field-error input, .field-error select, .field-error textarea{
+  border-color:#b91c1c !important;
+}
+.is-valid input, .is-valid select, .is-valid textarea{
+  border-color:#16a34a !important;
+}
 
-/* Success */
-.is-valid input, .is-valid select, .is-valid textarea{ border-color:#16a34a !important; }
-
-/* Buttons */
+/* ================================
+   6) BUTTONS / ACTIONS
+==================================*/
 button, .button, input[type="submit"]{
-  appearance:none; border:0; border-radius:999px;
-  padding:10px 18px; background:var(--primary); color:#fff; font-weight:700; font-size:1rem;
-  cursor:pointer; transition:transform .04s ease, background .15s ease, box-shadow .15s ease;
+  appearance:none;
+  border:0;
+  border-radius:999px;
+  padding:10px 18px;
+  background:var(--primary);
+  color:#fff;
+  font-weight:700;
+  font-size:1rem;
+  cursor:pointer;
+  transition:transform .04s ease, background .15s ease, box-shadow .15s ease;
 }
 button:hover, .button:hover, input[type="submit"]:hover{ background:var(--primary-600); }
 button:active, .button:active, input[type="submit"]:active{ transform:translateY(1px); }
 .df-actions, .button-row{ display:flex; gap:14px; flex-wrap:wrap; margin-top:22px; }
 
-/* Sticky actions (optional: add .sticky-actions to the button row) */
+/* Optional: sticky action row (apply .sticky-actions to the row) */
 .sticky-actions{
-  position:sticky; bottom:0; background:linear-gradient(180deg,rgba(0,0,0,0) 0%, var(--panel) 22%);
+  position:sticky; bottom:0;
+  background:linear-gradient(180deg, rgba(0,0,0,0) 0%, var(--panel) 22%);
   padding-top:12px; margin-top:32px; z-index:2;
 }
 
-/* Remove separators */
-body form hr, body form .hr, body form .separator, body form .df-divider{ display:none !important; }
-
-/* Signature */
+/* ================================
+   7) SIGNATURE FIELD
+==================================*/
 .df-signature, .signature, .signature-pad, .sig-pad{
-  background:#0f0f0f; border:1px solid var(--border); border-radius:12px; padding:8px;
+  background:#0f0f0f; border:1px solid var(--border);
+  border-radius:12px; padding:8px;
 }
 .df-signature canvas, .signature canvas, .signature-pad canvas, .sig-pad canvas, canvas.signature{
-  display:block; width:100% !important; height:160px !important; background:#000; border-radius:8px; box-shadow:none !important; outline:none !important;
+  display:block; width:100% !important; height:160px !important;
+  background:#000; border-radius:8px; box-shadow:none !important; outline:none !important;
 }
-.df-signature .placeholder, .signature .placeholder, .signature-pad .placeholder, .sig-pad .placeholder{ display:none !important; }
+.df-signature .placeholder, .signature .placeholder, .signature-pad .placeholder, .sig-pad .placeholder{
+  display:none !important;
+}
 input.signature, input[type="text"].signature{ height:160px; background:#000; }
 
-/* Section cards */
+/* ================================
+   8) SECTIONS & LAYOUT UTILITIES
+==================================*/
 .section-card, body fieldset, body .df-section, body .section{
-  position:relative; background:#111; border:1px solid #262626; border-radius:16px; padding:26px 22px; margin:26px 0; box-shadow:0 12px 28px rgba(0,0,0,.25);
+  position:relative; background:#111;
+  border:1px solid #262626; border-radius:16px;
+  padding:26px 22px; margin:26px 0;
+  box-shadow:0 12px 28px rgba(0,0,0,.25);
 }
 .section-card::before, body fieldset::before, body .df-section::before, body .section::before{
-  content:""; position:absolute; top:0; left:12px; right:12px; height:3px; background:var(--primary); border-radius:999px;
+  content:""; position:absolute; top:0; left:12px; right:12px; height:3px;
+  background:var(--primary); border-radius:999px;
 }
 .section-card > h2, body fieldset > legend, body .df-section > h2, body .section > h2{
   margin:8px 0 14px; font-size:1.5rem; font-weight:700; color:#e5e7eb;
 }
 
-/* Section grid */
 .section-card .fields, body fieldset, body .df-section, body .section{ display:grid; gap:18px; }
 @media (min-width:900px){
   .section-card .fields, body fieldset, body .df-section, body .section{ grid-template-columns:1fr 1fr; }
   .full{ grid-column:1 / -1; }
 }
 
-/* Inline helpers */
+/* Inline grid helpers for small fields on one row */
 .inline-2{ display:grid; gap:16px; grid-template-columns:1fr; }
 .inline-3{ display:grid; gap:16px; grid-template-columns:1fr; }
 @media (min-width:820px){
@@ -168,17 +268,27 @@ input.signature, input[type="text"].signature{ height:160px; background:#000; }
   .inline-3{ grid-template-columns:1fr 1fr 1fr; }
 }
 
-/* Tables (summaries) */
+/* Remove HR/visual separators DF injects */
+body form hr, body form .hr, body form .separator, body form .df-divider{
+  display:none !important;
+}
+
+/* ================================
+   9) TABLES / SUMMARIES / STEPS
+==================================*/
 .df-table, table.df, .df-summary-table{
-  width:100%; border-collapse:collapse; background:#0f0f0f; border:1px solid var(--border); border-radius:12px; overflow:hidden;
+  width:100%; border-collapse:collapse;
+  background:#0f0f0f; border:1px solid var(--border);
+  border-radius:12px; overflow:hidden;
 }
 .df-table th, .df-table td, table.df th, table.df td, .df-summary-table th, .df-summary-table td{
   padding:12px 14px; border-bottom:1px solid #1f1f1f;
 }
-.df-table th, table.df th, .df-summary-table th{ text-align:left; color:#e5e7eb; font-weight:700; }
+.df-table th, table.df th, .df-summary-table th{
+  text-align:left; color:#e5e7eb; font-weight:700;
+}
 .df-table tr:hover, table.df tr:hover, .df-summary-table tr:hover{ background:#151515; }
 
-/* Steps (optional) */
 .df-steps{ display:flex; gap:10px; margin-bottom:18px; flex-wrap:wrap; }
 .df-steps .step{
   padding:8px 12px; border-radius:999px; background:#0f0f0f; border:1px solid var(--border);
@@ -186,71 +296,10 @@ input.signature, input[type="text"].signature{ height:160px; background:#000; }
 }
 .df-steps .step.is-active{ color:#fff; border-color:var(--primary); box-shadow:0 0 0 2px rgba(200,16,46,.15); }
 
-/* ===== Question prompt text (NOT answer choices) ===== */
-/* Your DF renders prompts inside table cells like <td class="verAlignTop"> */
-#FormContainer table td.verAlignTop,
-#FormContainer table td.verAlignTop div,
-#FormContainer table td.verAlignTop span,
-#FormContainer table td.verAlignTop p{
-  font-size:1.15rem !important;
-  font-weight:700 !important;
-  color:#fff !important;
-  line-height:1.4 !important;
-}
-/* Keep radio/checkbox choice labels normal */
-#FormContainer .radio-list label,
-#FormContainer .checkbox-list label,
-#FormContainer .df-choice-group label,
-#formContainer .radio-list label,
-#formContainer .checkbox-list label,
-.df-form .df-choice-group label{
-  font-size:1rem !important; font-weight:600;
-}
-
-
-/* Force size/style of question prompt text (left column) */
-#DynamicFormPanel #FormPage td.verAlignTop,
-#DynamicFormPanel #FormPage td.verAlignTop *,
-#Form1 #FormPage td.verAlignTop,
-#Form1 #FormPage td.verAlignTop * {
-  font-size: 1.1rem !important;   /* adjust to taste */
-  font-weight: 600 !important;
-  color: #ff0707 !important;
-  line-height: 1.35 !important;
-}
-
-/* If any prompts are wrapped by DF with ids like i-xxxxx, hit them too */
-#FormPage td.verAlignTop > div[id^="i-"] {
-  font-size: inherit !important;
-  font-weight: inherit !important;
-  color: inherit !important;
-}
-
-/* ===== Restore TTU Red Headings ===== */
-#FormContainer h1,
-#FormContainer h2,
-#FormContainer h3,
-#FormContainer .section-title,
-#FormContainer .form-title,
-#FormPage h1,
-#FormPage h2,
-#FormPage h3 {
-  color: var(--primary) !important;
-  font-weight: 800 !important;
-  letter-spacing: -0.02em;
-}
-
-/* Optional: make h1 slightly larger and spaced out */
-#FormContainer h1,
-#FormPage h1 {
-  font-size: 2rem !important;
-  margin-bottom: 10px;
-}
-
-/* Optional: keep subheadings a bit smaller */
-#FormContainer h2,
-#FormPage h2 {
-  font-size: 1.5rem !important;
-  margin-top: 32px !important;
-  margin-bottom: 12px !important;
+/* ================================
+   10) RESPONSIVE TWEAK (optional)
+==================================*/
+@media (max-width:768px){
+  #FormPage table[role="presentation"]{ width:100%; display:block; }
+  #FormPage td{ display:block; width:100% !important; }
 }

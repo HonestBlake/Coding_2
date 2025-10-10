@@ -225,3 +225,32 @@ input.signature, input[type="text"].signature{ height:160px; background:#000; }
   font-weight: inherit !important;
   color: inherit !important;
 }
+
+/* ===== Restore TTU Red Headings ===== */
+#FormContainer h1,
+#FormContainer h2,
+#FormContainer h3,
+#FormContainer .section-title,
+#FormContainer .form-title,
+#FormPage h1,
+#FormPage h2,
+#FormPage h3 {
+  color: var(--primary) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+}
+
+/* Optional: make h1 slightly larger and spaced out */
+#FormContainer h1,
+#FormPage h1 {
+  font-size: 2rem !important;
+  margin-bottom: 10px;
+}
+
+/* Optional: keep subheadings a bit smaller */
+#FormContainer h2,
+#FormPage h2 {
+  font-size: 1.5rem !important;
+  margin-top: 32px !important;
+  margin-bottom: 12px !important;
+}

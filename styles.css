@@ -303,3 +303,30 @@ body form hr, body form .hr, body form .separator, body form .df-divider{
   #FormPage table[role="presentation"]{ width:100%; display:block; }
   #FormPage td{ display:block; width:100% !important; }
 }
+
+/* === Force TTU Red Headings (final override) === */
+#DynamicFormPanel #FormPage h1,
+#DynamicFormPanel #FormPage h2,
+#DynamicFormPanel #FormPage h3,
+#DynamicFormPanel #FormPage .section-title,
+#DynamicFormPanel #FormPage .form-title {
+  color: #c8102e !important;    /* TTU Red */
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+}
+
+/* Optional: spacing for better separation */
+#DynamicFormPanel #FormPage h1 {
+  font-size: 2rem !important;
+  margin-bottom: 12px !important;
+}
+#DynamicFormPanel #FormPage h2 {
+  font-size: 1.5rem !important;
+  margin-top: 36px !important;
+  margin-bottom: 14px !important;
+}
+#DynamicFormPanel #FormPage h3 {
+  font-size: 1.25rem !important;
+  margin-top: 24px !important;
+  margin-bottom: 10px !important;
+}

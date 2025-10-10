@@ -383,6 +383,14 @@ body .section {
 #formContainer .radio-list label,
 #formContainer .checkbox-list label,
 .df-form .df-choice-group label {
-  font-size: 1rem !important;
+  font-size: 3 rem !important;
   font-weight: 600;
+}
+
+#FormContainer form th[scope="row"],
+#FormContainer form td.label,
+#FormContainer form .labelColumn {
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
 }

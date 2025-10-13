@@ -49,8 +49,8 @@ html, body {
 #FormContainer img[alt*="STEM"],
 #FormContainer img[src*="banner"]{
  display: block;
-  width: 110%;                
-  max-width: 110%;
+  width: 150%;                
+  max-width: 150%;
   height: auto;
   margin: -10px -5% 24px -5%; 
   border-radius: 12px;       

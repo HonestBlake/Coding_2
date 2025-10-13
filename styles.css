@@ -16,13 +16,25 @@
 }
 
 /* Page & container */
-html, body { background: var(--bg) !important; color: var(--text) !important; font-family: var(--font) !important; }
+html, body { 
+  background: var(--bg) !important; 
+  color: var(--text) !important; 
+  font-family: var(--font) !important; 
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  margin: 0;
+  padding: 40px 0;
+}
+
 #FormPage, #FormContainer, .df-form, form {
   color: var(--text) !important;
 }
 #FormContainer {
-  max-width: 880px !important;
-  margin: 24px auto !important;
+  max-width: 800px !important;
+  margin: 0px auto !important;
+  width: 100%;
   background: var(--panel) !important;
   border: 1px solid var(--border) !important;
   border-radius: var(--radius) !important;
@@ -32,7 +44,7 @@ html, body { background: var(--bg) !important; color: var(--text) !important; fo
 
 /* Banner spacing */
 #FormContainer .banner, #FormContainer img[alt*="STEM"], #FormContainer img[src*="banner"] {
-  display:block; margin: 12px auto 16px !important; max-width:100%; height:auto;
+  display:block; margin: 0px auto 20px !important; max-width:100%; height:auto;
 }
 
 /* Headings hierarchy (restore TTU Red for H1/H2) */

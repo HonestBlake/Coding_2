@@ -2,7 +2,7 @@
 
 /* Theme tokens */
 :root{
-  --bg: #0e0e10;          /* page background */
+  --bg: #343434;          /* page background */
   --panel: #141417;       /* form card background */
   --text: #f5f5f7;        /* main text */
   --muted: #a1a1aa;       /* help/secondary text */

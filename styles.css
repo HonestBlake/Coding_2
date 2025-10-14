@@ -34,8 +34,8 @@ html, body {
 /* Container */
 #FormPage, #FormContainer, .df-form, form { color: var(--text) !important; }
 #FormContainer {
-  width: 100%;
-  max-width: 800px !important;
+  width: 95%;
+  max-width: 1100px !important;
   margin: 0 auto !important;
   padding: 22px 22px 28px !important;
   background: linear-gradient(180deg, #161616, #111) !important;
